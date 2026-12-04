@@ -1,0 +1,40 @@
+name: Verify Kotlin apps
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kotlin-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      - name: Install Android SDK packages
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Compile and test shared engine
+        run: gradle --no-daemon --stacktrace :composeApp:desktopTest :composeApp:compileKotlinDesktop
+      - name: Compile Android debug build
+        run: gradle --no-daemon --stacktrace :composeApp:assembleDebug
+      - name: Compile optimized Android preview
+        run: gradle --no-daemon --stacktrace :composeApp:assemblePreview
+      - name: Verify bundled Linux app image
+        run: |
+          gradle --no-daemon :composeApp:createDistributable
+          bash scripts/package-linux-portable.sh 0.7.0
+          test -x composeApp/build/compose/binaries/main/app/PatternForge/bin/PatternForge
+          tar -tzf composeApp/build/portable/PatternForge-0.7.0-linux-x86_64.tar.gz | grep 'PatternForge/bin/PatternForge' >/dev/null

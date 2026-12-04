@@ -1,0 +1,61 @@
+name: Build Android and Linux testing release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: patternforge-preview-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Verify and build Android preview
+        run: gradle --no-daemon --stacktrace :composeApp:desktopTest :composeApp:assemblePreview
+      - name: Build portable Linux application
+        run: gradle --no-daemon --stacktrace :composeApp:createDistributable
+      - name: Download AppImage packager
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download continuous --repo AppImage/appimagetool --pattern 'appimagetool-x86_64.AppImage' --dir "$RUNNER_TEMP"
+          chmod +x "$RUNNER_TEMP/appimagetool-x86_64.AppImage"
+      - name: Package and verify
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)".*/\1/p' composeApp/build.gradle.kts)
+          test -n "$version"
+          export APPIMAGETOOL_PATH="$RUNNER_TEMP/appimagetool-x86_64.AppImage"
+          bash scripts/package-linux-portable.sh "$version"
+          mkdir -p release-preview
+          shopt -s nullglob
+          apks=(composeApp/build/outputs/apk/preview/*.apk)
+          test "${#apks[@]}" -eq 1
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "${apks[0]}"
+          cp "${apks[0]}" "release-preview/PatternForge-$version-Android-preview.apk"
+          cp "composeApp/build/portable/PatternForge-$version-x86_64.AppImage" release-preview/
+          cp "composeApp/build/portable/PatternForge-$version-linux-x86_64.tar.gz" release-preview/
+          (cd release-preview && sha256sum ./*.apk ./*.AppImage ./*.tar.gz > SHA256SUMS.txt)
+          echo "PF_VERSION=$version" >> "$GITHUB_ENV"
+      - name: Upload verified build to draft prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="preview-v${PF_VERSION}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" release-preview/* --target "$GITHUB_SHA" --draft --prerelease --title "PatternForge ${PF_VERSION} testing build" --notes 'Development-signed Android APK and Linux x86-64 test packages. Not a production release. Previous preview signatures may differ.'
