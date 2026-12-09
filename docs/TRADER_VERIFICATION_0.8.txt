@@ -1,0 +1,27 @@
+PASS positive / negative
+PASS strict confirmation and candle direction
+PASS proposal, conflicting labels and mixed lengths
+PASS future mutation leaves detection unchanged
+PASS chronological split and sensitivity
+PASS no forward return crossing split
+PASS hourly gaps, quality and no fabricated fill
+PASS explicit costs and next open, no overlap
+PASS deterministic ID and CSV report
+PASS invalid data and rules
+PASS audit overlap and frozen rule
+PASS chart nearest and bounded viewport
+PASS ambiguous candle uses stop first
+PASS stop and target gaps use opening price
+PASS risk sizing includes costs and allocation cap
+PASS excursions bounded by split and gaps
+PASS ledger reproducibility and incomplete holding window
+PASS Persian numeric entry
+PASS fixture CSV roundtrip (shared app parser)
+Fixture ID c5005b1725e372b8; rule ConsolidationRule(bars=5, maxWidthPct=1.100000000000001, breakoutBufferPct=0.990099009900991, horizon=5, requireBullish=true); train=72; holdout=48; missing=0
+Synthetic ledger: 48 trades; net=-23.671470145708984%; close/exit drawdown=23.67147014570898%; fees=208.53998092585235
+100k scan median=8.304146 ms, max=10.735518 ms (9 runs)
+10k viewport pan/zoom + binary search median=7.510318 ms, max=13.409547 ms; checksum=3149685000
+Renderer FPS NOT measured; no Compose runtime in this runner.
+Kotlin syntax: 28 files, 0 parse errors (not type-checking)
+
+All 3 workflow YAML files parsed; shell syntax checked. Full Gradle/Compose/Android build NOT run: services.gradle.org DNS resolution fails, no installed Gradle or Android SDK. UI interactions NOT runtime tested.

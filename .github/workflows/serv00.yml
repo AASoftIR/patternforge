@@ -1,0 +1,91 @@
+name: Android and desktop builds to Serv00
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pf-serv00-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Test Serv00 uploader
+        run: python scripts/test-serv00-uploader.py
+      - name: Build Android
+        run: gradle --no-daemon --stacktrace :composeApp:assemblePreview
+      - name: Verify shared and recovery tests
+        run: gradle --no-daemon --stacktrace :composeApp:desktopTest
+      - name: Verify APK and checksum
+        run: |
+          mkdir -p dist
+          shopt -s nullglob
+          files=(composeApp/build/outputs/apk/preview/*.apk)
+          test "${#files[@]}" = 1
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "${files[0]}"
+          version=$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)".*/\1/p' composeApp/build.gradle.kts)
+          test -n "$version"
+          cp "${files[0]}" "dist/PatternForge-$version-Android-preview.apk"
+          (cd dist && sha256sum *.apk > Android-SHA256SUMS.txt)
+      - name: Upload Android to Serv00
+        env:
+          SERV00_UPLOAD_URL: ${{ secrets.SERV00_UPLOAD_URL }}
+          SERV00_UPLOAD_TOKEN: ${{ secrets.SERV00_UPLOAD_TOKEN }}
+        run: bash scripts/upload-serv00.sh dist/*
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Arch Linux / EndeavourOS package
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          gradle --no-daemon :composeApp:createDistributable
+          bash scripts/package-arch.sh
+          mkdir -p dist
+          cp composeApp/build/arch/dist/* dist/
+      - name: Windows packages
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          gradle --no-daemon :composeApp:packageMsi :composeApp:packageExe
+          if ($LASTEXITCODE -ne 0) { throw 'Windows build failed' }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $msi = @(Get-ChildItem 'composeApp/build/compose/binaries/main/msi/*.msi')
+          $exe = @(Get-ChildItem 'composeApp/build/compose/binaries/main/exe/*.exe')
+          if ($msi.Count -eq 0 -or $exe.Count -eq 0) { throw 'Missing Windows installer' }
+          ($msi + $exe) | Copy-Item -Destination dist
+          Get-ChildItem dist -File | ForEach-Object { "$( (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() )  $($_.Name)" } | Set-Content -Encoding ascii dist/Windows-SHA256SUMS.txt
+      - name: Upload desktop to Serv00
+        shell: bash
+        env:
+          SERV00_UPLOAD_URL: ${{ secrets.SERV00_UPLOAD_URL }}
+          SERV00_UPLOAD_TOKEN: ${{ secrets.SERV00_UPLOAD_TOKEN }}
+        run: bash scripts/upload-serv00.sh dist/*

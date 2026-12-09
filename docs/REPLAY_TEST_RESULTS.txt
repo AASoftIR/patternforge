@@ -1,0 +1,8 @@
+PASS onlyRevealedCandlesAreAccessible
+PASS ordersFillAtNextOpenAndFeesAreIncluded
+PASS cancelAndRejectInvalidOrders
+PASS finalOpenPositionIsMarkedNotForceClosed
+PASS invalidHistoryRejectedAndStartIsBounded
+PASS replayWindowIsBoundedForLargeHistory
+PASS fractionalPinchGesturesAccumulate
+7 tests passed

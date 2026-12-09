@@ -1,0 +1,56 @@
+PatternForge 0.9.0 verification — source candidate
+Local Java 21, Kotlin compiler 1.9.0; project Gradle configuration JDK 17 / Kotlin plugin from original.
+
+PASS immutable OHLCV history roundtrip and content ID
+PASS project snapshot includes drawings, rule, indicators/flags, viewport, filters and report refs
+PASS corruption fallback and refusal to overwrite two damaged generations
+PASS audit corruption fails closed instead of silently reusing holdout
+PASS interruption before-rename on primary commit
+PASS interruption after-rename on primary commit
+PASS offline interruption, resumed page, offline cache, selective cleanup preserves snapshot
+PASS duplicate and invalid candle rejection; missing hour not fabricated
+PASS candidate rejection explanations respect partition and match predicate
+PASS exact statistics and holdout report reproduced from stored history
+PASS translation preserves anchors at boundaries; viewport extrema identical
+20k viewport + extrema operations: old median=5.040861 ms; new median=2.538192 ms; checksum=1.12E8; NOT renderer FPS
+PASS actual child JVM halt before-rename (primary file)
+PASS actual child JVM halt after-rename (primary file)
+PASS positive / negative
+PASS strict confirmation and candle direction
+PASS proposal, conflicting labels and mixed lengths
+PASS future mutation leaves detection unchanged
+PASS chronological split and sensitivity
+PASS no forward return crossing split
+PASS hourly gaps, quality and no fabricated fill
+PASS explicit costs and next open, no overlap
+PASS deterministic ID and CSV report
+PASS invalid data and rules
+PASS audit overlap and frozen rule
+PASS chart nearest and bounded viewport
+PASS ambiguous candle uses stop first
+PASS stop and target gaps use opening price
+PASS risk sizing includes costs and allocation cap
+PASS excursions bounded by split and gaps
+PASS ledger reproducibility and incomplete holding window
+PASS Persian numeric entry
+PASS fixture CSV roundtrip (shared app parser)
+Fixture ID c5005b1725e372b8; rule ConsolidationRule(bars=5, maxWidthPct=1.100000000000001, breakoutBufferPct=0.990099009900991, horizon=5, requireBullish=true); train=72; holdout=48; missing=0
+Synthetic ledger: 48 trades; net=-23.671470145708984%; close/exit drawdown=23.67147014570898%; fees=208.53998092585235
+100k scan median=4.498891 ms, max=8.297024 ms (9 runs)
+10k viewport pan/zoom + binary search median=3.212669 ms, max=5.595652 ms; checksum=3149685000
+Renderer FPS NOT measured; no Compose runtime in this runner.
+
+Kotlin syntax only: 32 files, 0 parser errors
+
+Mock uploader only (no real Serv00 call):
+Serv00 accepted consolidation-180d-1h.csv (SHA256 4202be0b15c8d1603f38218f2abb1f2a7a481dc590eba65eea15c875656a5aac)
+Serv00 upload rejected: HTTP 502
+PASS rejected HTTP 502
+Serv00 returned an error; upload not verified
+PASS rejected JSON failure
+
+All four workflow YAML files parsed and bash syntax checked.
+No Gradle or Android SDK. DNS resolution failed for Gradle and Android SDK hosts and API.
+No full Compose compile, APK install, Linux/Windows build, GPU/frame benchmark, live endpoint or CI verified.
+0.8 baseline lacked research-project persistence; no numerical recovery duration baseline exists.
+Injected child JVM halt is not a physical power failure; directory fsync is best effort.

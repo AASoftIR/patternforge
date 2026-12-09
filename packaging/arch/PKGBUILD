@@ -1,0 +1,20 @@
+# Maintained in the PatternForge source tree for Arch / EndeavourOS / Manjaro.
+pkgname=patternforge-bin
+pkgver=0.9.1
+pkgrel=1
+pkgdesc='Persian-first trading strategy research workstation'
+arch=('x86_64')
+url='https://github.com/AASoftIR/patternforge'
+license=('custom')
+depends=('glibc' 'libx11' 'libxext' 'libxi' 'libxrender' 'fontconfig' 'freetype2')
+options=('!strip')
+source=("PatternForge-${pkgver}-linux-x86_64.tar.gz" 'patternforge.desktop' 'patternforge.png' 'patternforge-launcher')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+package() {
+  install -d "$pkgdir/opt/patternforge"
+  cp -a "$srcdir/PatternForge/." "$pkgdir/opt/patternforge/"
+  install -Dm755 "$srcdir/patternforge-launcher" "$pkgdir/usr/bin/patternforge"
+  install -Dm644 "$srcdir/patternforge.desktop" "$pkgdir/usr/share/applications/patternforge.desktop"
+  install -Dm644 "$srcdir/patternforge.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/patternforge.png"
+}

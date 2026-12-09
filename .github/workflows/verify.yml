@@ -1,0 +1,35 @@
+name: Verify Kotlin apps
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kotlin-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Compile and test shared engine
+        run: gradle --no-daemon --stacktrace :composeApp:desktopTest :composeApp:compileKotlinDesktop
+      - name: Compile Android debug build
+        run: gradle --no-daemon --stacktrace :composeApp:assembleDebug
+      - name: Compile optimized Android preview
+        run: gradle --no-daemon --stacktrace :composeApp:assemblePreview
+      - name: Verify native Arch package
+        run: |
+          gradle --no-daemon :composeApp:createDistributable
+          bash scripts/package-arch.sh
+          (cd composeApp/build/arch/dist && sha256sum -c Arch-SHA256SUMS.txt)
