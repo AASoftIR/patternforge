@@ -1,0 +1,185 @@
+name: Build signed native release candidates
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: patternforge-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Confirm tag matches app and package versions
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          grep -Fq "versionName = \"$version\"" composeApp/build.gradle.kts
+          grep -Fq "packageVersion = \"$version\"" composeApp/build.gradle.kts
+          grep -Fq "pkgver=$version" packaging/arch/PKGBUILD
+      - run: gradle --no-daemon :composeApp:desktopTest :composeApp:assembleDebug :composeApp:assemblePreview
+
+  arch:
+    name: Arch Linux / EndeavourOS
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Build Arch / EndeavourOS package
+        run: |
+          bash scripts/build-arch.sh
+      - name: Stage native package
+        run: |
+          mkdir -p dist
+          cp composeApp/build/arch/dist/* dist/
+      - name: Validate output manifest
+        shell: bash
+        run: python scripts/publish-build.py verify arch
+      - name: Upload to Serv00
+        shell: bash
+        continue-on-error: true
+        env:
+          SERV00_UPLOAD_URL: ${{ secrets.SERV00_UPLOAD_URL }}
+          SERV00_UPLOAD_TOKEN: ${{ secrets.SERV00_UPLOAD_TOKEN }}
+        run: python scripts/publish-build.py serv00 arch
+      - name: Upload to GitHub draft
+        shell: bash
+        if: ${{ !cancelled() && success() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python scripts/publish-build.py github arch
+
+  windows:
+    needs: tests
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Build Windows installers
+        shell: pwsh
+        run: ./scripts/package-windows.ps1 -RequireInstallers
+      - name: Validate output manifest
+        shell: bash
+        run: python scripts/publish-build.py verify windows
+      - name: Upload to Serv00
+        shell: bash
+        continue-on-error: true
+        env:
+          SERV00_UPLOAD_URL: ${{ secrets.SERV00_UPLOAD_URL }}
+          SERV00_UPLOAD_TOKEN: ${{ secrets.SERV00_UPLOAD_TOKEN }}
+        run: python scripts/publish-build.py serv00 windows
+      - name: Upload to GitHub draft
+        shell: bash
+        if: ${{ !cancelled() && success() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python scripts/publish-build.py github windows
+
+  android:
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Configure required release signing
+        env:
+          KEY_B64: ${{ secrets.PF_ANDROID_KEYSTORE_B64 }}
+          PF_KEYSTORE_PASSWORD: ${{ secrets.PF_KEYSTORE_PASSWORD }}
+          PF_KEY_ALIAS: ${{ secrets.PF_KEY_ALIAS }}
+          PF_KEY_PASSWORD: ${{ secrets.PF_KEY_PASSWORD }}
+        run: |
+          test -n "$KEY_B64" && test -n "$PF_KEYSTORE_PASSWORD" && test -n "$PF_KEY_ALIAS" && test -n "$PF_KEY_PASSWORD"
+          printf '%s' "$KEY_B64" | base64 -d > "$RUNNER_TEMP/patternforge-signing.jks"
+          echo "PF_KEYSTORE_PATH=$RUNNER_TEMP/patternforge-signing.jks" >> "$GITHUB_ENV"
+          echo "PF_KEYSTORE_PASSWORD=$PF_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "PF_KEY_ALIAS=$PF_KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "PF_KEY_PASSWORD=$PF_KEY_PASSWORD" >> "$GITHUB_ENV"
+      - name: Build signed release APK
+        run: gradle --no-daemon :composeApp:assembleRelease
+      - name: Verify APK signature and checksum
+        run: |
+          mkdir -p dist
+          shopt -s nullglob
+          files=(composeApp/build/outputs/apk/release/*.apk)
+          test "${#files[@]}" -eq 1
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "${files[0]}"
+          cp "${files[0]}" "dist/PatternForge-${GITHUB_REF_NAME#v}-Android-signed.apk"
+          (cd dist && sha256sum *.apk > Android-SHA256SUMS.txt)
+      - name: Validate output manifest
+        shell: bash
+        run: python scripts/publish-build.py verify android
+      - name: Upload to Serv00
+        shell: bash
+        continue-on-error: true
+        env:
+          SERV00_UPLOAD_URL: ${{ secrets.SERV00_UPLOAD_URL }}
+          SERV00_UPLOAD_TOKEN: ${{ secrets.SERV00_UPLOAD_TOKEN }}
+        run: python scripts/publish-build.py serv00 android
+      - name: Upload to GitHub draft
+        shell: bash
+        if: ${{ !cancelled() && success() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python scripts/publish-build.py github android
+
+      - name: Remove runner-local signing key
+        if: always()
+        shell: bash
+        run: rm -f -- "$RUNNER_TEMP/patternforge-signing.jks"

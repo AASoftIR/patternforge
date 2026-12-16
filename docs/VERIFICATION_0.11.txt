@@ -1,0 +1,68 @@
+composeApp/src/commonMain/kotlin/ir/aasoft/patternforge/ResearchStorage.kt:59:25: warning: variable 'receipt' initializer is redundant
+            var receipt=now()
+                        ^
+composeApp/src/desktopTest/kotlin/ir/aasoft/patternforge/RecoveryChecks.kt:11:116: warning: the corresponding parameter in the supertype 'Continuation' is named 'result'. This may cause problems when calling this function with named arguments.
+    block.startCoroutine(object:Continuation<T>{override val context=EmptyCoroutineContext;override fun resumeWith(r:Result<T>){result=r}})
+                                                                                                                   ^
+composeApp/src/desktopTest/kotlin/ir/aasoft/patternforge/RecoveryChecks.kt:79:192: warning: name shadowed: a
+    fun bench(new:Boolean):Double {return measureNanoTime { var v=ChartViewport(120,data.size);repeat(20000){i->v=v.pan(7f,900f,data.size).zoomAt(if(i%2==0)1.02f else .98f,data.size,.4f);val a=v.start(data.size);val b=v.endExclusive;val extrema=if(new)visiblePriceExtrema(data,a,b) else data.subList(a,b).let{it.minOf{c->c.low} to it.maxOf{c->c.high}};checksum+=extrema.first+extrema.second}}/1e6}
+                                                                                                                                                                                               ^
+PASS immutable OHLCV history roundtrip and content ID
+PASS project snapshot includes drawings, rule, indicators/flags, viewport, filters and report refs
+PASS corruption fallback and refusal to overwrite two damaged generations
+PASS audit corruption fails closed instead of silently reusing holdout
+PASS interruption before-rename on primary commit
+PASS interruption after-rename on primary commit
+PASS independent OANDA historical cache namespace, no implicit provider substitution
+PASS offline interruption, resumed page, offline cache preserves original receipt time; selective cleanup preserves snapshot
+PASS duplicate and invalid candle rejection; missing hour not fabricated
+PASS candidate rejection explanations respect partition and match predicate
+PASS exact statistics and holdout report reproduced from stored history
+PASS translation preserves anchors at boundaries; viewport extrema identical
+20k viewport + extrema operations: old median=5.024524 ms; new median=2.594784 ms; checksum=1.12E8; NOT renderer FPS
+PASS actual child JVM halt before-rename (primary file)
+PASS actual child JVM halt after-rename (primary file)
+PASS positive / negative
+PASS strict confirmation and candle direction
+PASS proposal, conflicting labels and mixed lengths
+PASS future mutation leaves detection unchanged
+PASS chronological split and sensitivity
+PASS no forward return crossing split
+PASS hourly gaps, quality and no fabricated fill
+PASS explicit costs and next open, no overlap
+PASS deterministic ID and CSV report
+PASS invalid data and rules
+PASS audit overlap and frozen rule
+PASS chart nearest and bounded viewport
+PASS ambiguous candle uses stop first
+PASS stop and target gaps use opening price
+PASS risk sizing includes costs and allocation cap
+PASS excursions bounded by split and gaps
+PASS ledger reproducibility and incomplete holding window
+PASS Persian numeric entry
+PASS typed filters AND OR and partition boundary
+PASS filters no future and version roundtrip
+PASS spread and delayed fills remain inside partition
+PASS CSV repair preserves valid rows and reports ambiguity
+PASS CSV complete flag, BOM, grid and cancel
+PASS sample draft edit, reverse drag, duplicate and holdout boundary
+PASS visible cursor mapping LTR, edges, pan and zoom
+PASS replay only supplies revealed prefix and never crosses partitions
+PASS fixture CSV roundtrip (shared app parser)
+Fixture ID c5005b1725e372b8; rule ConsolidationRule(bars=5, maxWidthPct=1.100000000000001, breakoutBufferPct=0.990099009900991, horizon=5, requireBullish=true); train=72; holdout=48; missing=0
+Synthetic ledger: 48 trades; net=-23.671470145708984%; close/exit drawdown=23.67147014570898%; fees=208.53998092585235
+100k scan median=4.070445 ms, max=6.884773 ms (9 runs)
+10k viewport pan/zoom + binary search median=3.22784 ms, max=5.186683 ms; checksum=3149685000
+100k filtered scan (body + volume ratio) median=34.863746 ms, max=39.676458 ms (9 runs)
+Clean CSV 4320 bars: strict baseline median=5.558725 ms; tolerant median=5.915501 ms (5 runs)
+10k pan/zoom + cursor 4320 bars: baseline median=1.86085 ms; new median=1.160324 ms; witness=427904650
+Clean CSV 100000 bars: strict baseline median=128.107116 ms; tolerant median=193.014306 ms (5 runs)
+10k pan/zoom + cursor 100000 bars: baseline median=0.158404 ms; new median=0.133768 ms; witness=9996861450
+Renderer FPS NOT measured; no Compose runtime in this runner.
+PASS shipped damaged CSV: 94 valid, 2 missing hours; CSV H1 UTC | invalid=1 | incomplete=1 | duplicate=1 | conflict_rows=2 | off_grid=1 | out_of_order=0
+Kotlin PSI: 35 files; 0 syntax errors
+PASS bash syntax, all scripts
+PASS 4 YAML workflows unchanged and parseable
+PASS 3 publication tests (mocked endpoints; no network)
+Full Gradle/Compose, APK, Windows packaging, native Arch, device profiling and GUI recording: NOT RUN (Gradle, Android SDK and Docker unavailable; DNS lookup for services.gradle.org failed).
+No GitHub connection, no publication, no real orders.

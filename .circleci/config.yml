@@ -1,0 +1,81 @@
+version: 2.1
+parameters:
+  delivery:
+    type: boolean
+    default: true
+jobs:
+  android:
+    docker:
+      - image: cimg/android:2026.11
+    resource_class: large
+    environment:
+      PF_DELIVERY: '<< pipeline.parameters.delivery >>'
+    steps:
+      - checkout
+      - run:
+          name: Build, test and deliver Android
+          command: python3 scripts/circleci-run.py android
+          no_output_timeout: 30m
+  arch:
+    docker:
+      - image: archlinux:base-devel
+    resource_class: large
+    working_directory: /workspace/patternforge
+    environment:
+      PF_DELIVERY: '<< pipeline.parameters.delivery >>'
+    steps:
+      - run:
+          name: Prepare Arch checkout tools
+          command: pacman -Syu --noconfirm --needed git openssh python curl ca-certificates
+      - checkout
+      - run:
+          name: Build, test and deliver native Arch
+          command: python scripts/circleci-run.py arch
+          no_output_timeout: 30m
+  windows:
+    machine:
+      image: windows-server-2022-gui:current
+    resource_class: windows.medium
+    shell: bash.exe -eo pipefail
+    environment:
+      PF_DELIVERY: '<< pipeline.parameters.delivery >>'
+    steps:
+      - checkout
+      - run:
+          name: Build, test and deliver Windows
+          command: bash scripts/circleci-windows-entry.sh
+          no_output_timeout: 30m
+  collect-failed-jobs:
+    docker:
+      - image: cimg/base:2026.11
+    environment:
+      PF_DELIVERY: '<< pipeline.parameters.delivery >>'
+    steps:
+      - checkout
+      - run:
+          name: Collect available failed-job and runner logs
+          command: bash scripts/circleci-collector-entry.sh
+          no_output_timeout: 30m
+workflows:
+  patternforge:
+    jobs:
+      - android:
+          context: aasoft-delivery
+          filters: &main-only
+            branches:
+              only: main
+            tags:
+              ignore: /.*/
+      - arch:
+          context: aasoft-delivery
+          filters: *main-only
+      - windows:
+          context: aasoft-delivery
+          filters: *main-only
+      - collect-failed-jobs:
+          context: aasoft-delivery
+          filters: *main-only
+          requires:
+            - android: terminal
+            - arch: terminal
+            - windows: terminal

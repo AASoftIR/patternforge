@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1366" height="850" viewBox="0 0 1366 850">
+  <defs>
+    <linearGradient id="pane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#152331"/><stop offset="1" stop-color="#101a25"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8bffc9"/><stop offset="1" stop-color="#45d79e"/></linearGradient>
+    <clipPath id="chartClip"><rect x="285" y="398" width="618" height="327" rx="5"/></clipPath>
+  </defs>
+  <rect width="1366" height="850" fill="#091019"/>
+  <rect width="224" height="850" fill="#121D29"/>
+  <path d="M224 0V850" stroke="#263447"/>
+  <rect x="22" y="24" width="42" height="42" rx="12" fill="url(#brand)"/>
+  <text x="43" y="54" text-anchor="middle" fill="#091019" font-size="27" font-family="Inter, sans-serif" font-weight="900">P</text>
+  <text x="205" y="43" text-anchor="end" fill="#EDF5FC" font-family="Noto Sans Arabic" font-size="18" font-weight="bold">پترن‌فورج</text>
+  <text x="206" y="60" text-anchor="end" fill="#92A5B8" font-size="9" font-family="Inter">PATTERNFORGE</text>
+  <text x="195" y="116" text-anchor="end" fill="#8FA3B8" font-family="Noto Sans Arabic" font-size="13">فضای کار</text>
+  <rect x="14" y="133" width="196" height="50" rx="13" fill="#1C2B3A"/>
+  <rect x="207" y="146" width="3" height="24" rx="1" fill="#57E8AD"/>
+  <text x="186" y="163" text-anchor="end" fill="#EFF7FD" font-family="Noto Sans Arabic" font-size="15">بازار و نمودار</text>
+  <text x="37" y="163" fill="#57E8AD" font-size="19">◈</text>
+  <text x="185" y="217" text-anchor="end" fill="#A3B3C5" font-family="Noto Sans Arabic" font-size="15">ساخت استراتژی</text>
+  <text x="37" y="217" fill="#A3B3C5" font-size="19">◇</text>
+  <text x="185" y="269" text-anchor="end" fill="#A3B3C5" font-family="Noto Sans Arabic" font-size="15">نتایج بک‌تست</text>
+  <text x="37" y="269" fill="#A3B3C5" font-size="19">▤</text>
+  <text x="185" y="321" text-anchor="end" fill="#A3B3C5" font-family="Noto Sans Arabic" font-size="15">دستیار هوشمند</text>
+  <text x="37" y="321" fill="#A3B3C5" font-size="19">✦</text>
+  <text x="185" y="373" text-anchor="end" fill="#A3B3C5" font-family="Noto Sans Arabic" font-size="15">شبکه و پروکسی</text>
+  <text x="37" y="373" fill="#A3B3C5" font-size="19">⚙</text>
+  <text x="185" y="425" text-anchor="end" fill="#A3B3C5" font-family="Noto Sans Arabic" font-size="15">راهنمای برنامه</text>
+  <text x="37" y="425" fill="#A3B3C5" font-size="19">ⓘ</text>
+  <rect x="15" y="730" width="194" height="99" rx="14" fill="#0B151F"/>
+  <circle cx="190" cy="755" r="4" fill="#57E8AD"/>
+  <text x="178" y="759" text-anchor="end" fill="#57E8AD" font-family="Noto Sans Arabic" font-size="12">پژوهش محلی</text>
+  <text x="191" y="786" text-anchor="end" fill="#91A2B6" font-family="Noto Sans Arabic" font-size="11">بدون حساب معاملاتی</text>
+  <text x="192" y="811" text-anchor="end" fill="#667F91" font-size="10" font-family="Inter">PATTERNFORGE 0.3</text>
+  <text x="1335" y="47" text-anchor="end" fill="#F0F6FC" font-family="Noto Sans Arabic" font-size="25" font-weight="bold">بازار و نمودار</text>
+  <text x="1335" y="74" text-anchor="end" fill="#8FA4B8" font-family="Noto Sans Arabic" font-size="13">محیط تحلیل و آزمون استراتژی‌های معاملاتی</text>
+  <rect x="250" y="22" width="104" height="35" rx="17" fill="#1A2A36"/>
+  <circle cx="332" cy="40" r="4" fill="#57E8AD"/>
+  <text x="319" y="43" text-anchor="end" fill="#57E8AD" font-family="Noto Sans Arabic" font-size="12">آزمایشی</text>
+  <path d="M248 98H1340" stroke="#1E2B38"/>
+  <text x="1334" y="141" text-anchor="end" fill="#F0F6FC" font-family="Noto Sans Arabic" font-size="20" font-weight="bold">دیدبان بازار</text>
+  <text x="1334" y="163" text-anchor="end" fill="#94A8B9" font-family="Noto Sans Arabic" font-size="12">داده، نمودار و آزمایش در یک محیط</text>
+  <rect x="257" y="115" width="132" height="42" rx="13" fill="#1D3540" stroke="#345C58"/>
+  <text x="323" y="141" text-anchor="middle" fill="#7AECC0" font-family="Noto Sans Arabic" font-size="14">+ قانون جدید</text>
+  <rect x="250" y="191" width="695" height="615" rx="18" fill="url(#pane)" stroke="#293A4D"/>
+  <rect x="961" y="191" width="379" height="615" rx="18" fill="url(#pane)" stroke="#293A4D"/>
+  <text x="915" y="225" text-anchor="end" fill="#F2F7FC" font-family="Noto Sans Arabic" font-size="17" font-weight="bold">نمودار و اندیکاتورها</text>
+  <text x="279" y="254" fill="#91A5B9" font-size="13" font-family="Inter">BTCUSDT</text>
+  <text x="279" y="292" fill="#F0F6FC" font-size="31" font-family="Inter" font-weight="bold">116.42</text>
+  <text x="913" y="263" text-anchor="end" fill="#57E8AD" font-size="19" font-family="Inter" font-weight="bold">+2.41%</text>
+  <text x="913" y="289" text-anchor="end" fill="#99A9BB" font-size="12" font-family="Inter">240 candles · 1h</text>
+  <path d="M276 308H918" stroke="#2C3C4C"/>
+  <rect x="284" y="320" width="101" height="27" rx="12" fill="#21483E"/>
+  <text x="335" y="338" text-anchor="middle" font-family="Inter" font-size="12" fill="#94EEC7">SMA 12</text>
+  <rect x="395" y="320" width="102" height="27" rx="12" fill="#27374A"/>
+  <text x="446" y="338" text-anchor="middle" font-family="Inter" font-size="12" fill="#E8BC80">SMA 26</text>
+  <text x="909" y="338" text-anchor="end" fill="#8EA3B8" font-size="12" font-family="Noto Sans Arabic">۹۰ کندل</text>
+  <g font-family="Noto Sans Arabic" font-size="11" text-anchor="middle">
+    <rect x="283" y="355" width="70" height="33" rx="10" fill="#23463F"/><text x="318" y="376" fill="#6CF5B9">✥ جابجایی</text>
+    <rect x="359" y="355" width="67" height="33" rx="10" fill="#263748"/><text x="392" y="376" fill="#DAE7F5">⌖ انتخاب</text>
+    <rect x="432" y="355" width="79" height="33" rx="10" fill="#263748"/><text x="472" y="376" fill="#DAE7F5">━ افقی</text>
+    <rect x="517" y="355" width="78" height="33" rx="10" fill="#263748"/><text x="556" y="376" fill="#DAE7F5">╱ روند</text>
+    <rect x="601" y="355" width="69" height="33" rx="10" fill="#263748"/><text x="636" y="376" fill="#DAE7F5">▱ ناحیه</text>
+    <rect x="676" y="355" width="97" height="33" rx="10" fill="#263748"/><text x="725" y="376" fill="#DAE7F5">≡ فیبوناچی</text>
+    <rect x="779" y="355" width="122" height="33" rx="10" fill="#263748"/><text x="839" y="376" fill="#DAE7F5">▥ ریسک/سود</text>
+  </g>
+  <g clip-path="url(#chartClip)">
+    <g transform="translate(0,54)">
+    <rect x="283" y="353" width="620" height="311" fill="#091019" rx="11"/>
+    <g stroke="#223344" stroke-width="1"><path d="M285 389H903M285 444H903M285 499H903M285 554H903M285 609H903"/>
+      <path d="M355 353V666M455 353V666M555 353V666M655 353V666M755 353V666M855 353V666" opacity=".35"/></g>
+    <g stroke-width="2">
+      <g fill="#F37585" stroke="#F37585"><path d="M305 484V543M327 500V575M371 491V555M415 467V534M459 481V549M481 522V575M547 487V548M569 497V568M635 456V524M657 479V545M723 443V509M767 427V484M789 444V510M855 417V475"/><rect x="300" y="498" width="10" height="28"/><rect x="322" y="519" width="10" height="38"/><rect x="366" y="507" width="10" height="28"/><rect x="410" y="482" width="10" height="36"/><rect x="454" y="502" width="10" height="30"/><rect x="476" y="540" width="10" height="20"/><rect x="542" y="501" width="10" height="34"/><rect x="564" y="516" width="10" height="37"/><rect x="630" y="471" width="10" height="36"/><rect x="652" y="493" width="10" height="37"/><rect x="718" y="462" width="10" height="30"/><rect x="762" y="443" width="10" height="25"/><rect x="784" y="462" width="10" height="31"/><rect x="850" y="433" width="10" height="23"/></g>
+      <g fill="#57E8AD" stroke="#57E8AD"><path d="M349 476V545M393 469V529M437 460V518M503 507V564M525 482V543M591 476V528M613 461V519M679 449V507M701 424V476M745 410V471M811 429V487M833 406V469M877 394V451"/><rect x="344" y="489" width="10" height="35"/><rect x="388" y="480" width="10" height="36"/><rect x="432" y="472" width="10" height="31"/><rect x="498" y="521" width="10" height="31"/><rect x="520" y="497" width="10" height="32"/><rect x="586" y="490" width="10" height="27"/><rect x="608" y="473" width="10" height="32"/><rect x="674" y="464" width="10" height="29"/><rect x="696" y="441" width="10" height="23"/><rect x="740" y="426" width="10" height="28"/><rect x="806" y="446" width="10" height="26"/><rect x="828" y="422" width="10" height="30"/><rect x="872" y="410" width="10" height="28"/></g>
+    </g>
+    <path d="M290 516C345 521 358 510 405 500S500 532 547 522S628 493 681 476S754 449 805 445S865 423 901 416" fill="none" stroke="#8EBBFF" stroke-width="3"/>
+    <path d="M290 535C362 519 394 509 457 508S548 526 606 514S692 490 751 475S850 458 904 434" fill="none" stroke="#E8BC80" stroke-width="2.5"/>
+    <path d="M285 448H903" stroke="#F7C477" stroke-width="1.2" stroke-dasharray="5 5" opacity=".7"/>
+    </g>
+    <rect x="640" y="510" width="170" height="64" rx="3" fill="#DAB472" fill-opacity=".09" stroke="#DAAD66" stroke-opacity=".62"/>
+    <path d="M338 611L576 485" stroke="#8DBBFF" stroke-width="2.7"/>
+    <circle cx="338" cy="611" r="6" fill="#8DBBFF" stroke="#0A131D" stroke-width="3"/>
+    <circle cx="576" cy="485" r="6" fill="#8DBBFF" stroke="#0A131D" stroke-width="3"/>
+    <path d="M285 558H903" stroke="#FFC579" stroke-width="1.8" stroke-dasharray="5 3"/>
+  </g>
+  <text x="283" y="746" fill="#90A4B9" font-size="12" font-family="Inter">High 124.77</text>
+  <text x="909" y="746" text-anchor="end" fill="#90A4B9" font-size="12" font-family="Inter">Low 95.33</text>
+  <text x="908" y="786" text-anchor="end" fill="#A9E4CE" font-family="Noto Sans Arabic" font-size="12">＋ / − · بازنشانی · بازگشت · حذف</text>
+  <text x="282" y="786" fill="#8EA4B9" font-family="Noto Sans Arabic" font-size="12">رسم + ویرایش با ماوس یا لمس</text>
+  <text x="1310" y="225" text-anchor="end" fill="#F2F7FC" font-family="Noto Sans Arabic" font-size="17" font-weight="bold">تاریخچه بازار</text>
+  <circle cx="1319" cy="257" r="4" fill="#F7C477"/>
+  <text x="1306" y="261" text-anchor="end" fill="#F7C477" font-family="Noto Sans Arabic" font-size="12">داده ساختگی برای نمایش</text>
+  <rect x="982" y="284" width="203" height="56" rx="11" fill="#091019" stroke="#3B4C60"/>
+  <rect x="1198" y="284" width="121" height="56" rx="11" fill="#091019" stroke="#3B4C60"/>
+  <text x="1163" y="301" text-anchor="end" fill="#8599AD" font-family="Noto Sans Arabic" font-size="10">نماد</text>
+  <text x="1000" y="326" fill="#F0F6FC" font-family="Inter" font-size="15">BTCUSDT</text>
+  <text x="1303" y="301" text-anchor="end" fill="#8599AD" font-family="Noto Sans Arabic" font-size="10">بازه کندل</text>
+  <text x="1215" y="325" fill="#F0F6FC" font-family="Inter" font-size="15">1h</text>
+  <text x="1310" y="371" text-anchor="end" fill="#95A8B9" font-family="Noto Sans Arabic" font-size="12">دوره دریافت</text>
+  <g font-family="Noto Sans Arabic" font-size="12" text-anchor="middle">
+    <rect x="985" y="390" width="76" height="35" rx="14" fill="#263647"/><rect x="1069" y="390" width="76" height="35" rx="14" fill="#263647"/><rect x="1153" y="390" width="76" height="35" rx="14" fill="#21483E"/><rect x="1237" y="390" width="76" height="35" rx="14" fill="#263647"/>
+    <text x="1023" y="413" fill="#C6D4E0">۱۲ ماه</text><text x="1107" y="413" fill="#C6D4E0">۶ ماه</text><text x="1191" y="413" fill="#A2F0CD">۳ ماه</text><text x="1275" y="413" fill="#C6D4E0">۱ ماه</text>
+  </g>
+  <rect x="984" y="448" width="334" height="44" rx="12" fill="url(#brand)"/>
+  <text x="1151" y="476" text-anchor="middle" fill="#0A1B18" font-family="Noto Sans Arabic" font-size="15" font-weight="bold">دریافت داده رمزارز</text>
+  <rect x="984" y="503" width="334" height="44" rx="12" fill="#162536" stroke="#3B5264"/>
+  <text x="1151" y="532" text-anchor="middle" fill="#DCE9F7" font-family="Noto Sans Arabic" font-size="15">ورود فایل CSV</text>
+  <path d="M983 572H1319" stroke="#2A3C4D"/>
+  <rect x="984" y="592" width="334" height="51" rx="10" fill="#0B141D" stroke="#3D4C5B"/>
+  <text x="1299" y="611" text-anchor="end" fill="#879BAE" font-family="Noto Sans Arabic" font-size="11">کلید Twelve Data</text>
+  <text x="1005" y="627" fill="#657788" font-family="Inter" font-size="15">••••••••••</text>
+  <rect x="984" y="657" width="334" height="44" rx="12" fill="#162536" stroke="#3B5264"/>
+  <text x="1151" y="686" text-anchor="middle" fill="#DCE9F7" font-family="Noto Sans Arabic" font-size="15">دریافت سهام / فارکس</text>
+  <text x="1316" y="736" text-anchor="end" fill="#8FA4B8" font-family="Noto Sans Arabic" font-size="11">پوشش داده به شرایط ارائه‌دهنده وابسته است</text>
+  <rect x="1018" y="766" width="276" height="24" rx="12" fill="#0B1620"/>
+  <text x="1156" y="783" text-anchor="middle" fill="#627F90" font-family="Inter" font-size="10">RESEARCH MODE · NO LIVE TRADES</text>
+</svg>

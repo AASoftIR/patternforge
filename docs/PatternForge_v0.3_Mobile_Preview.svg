@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="900" viewBox="0 0 420 900">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#90FFCB"/><stop offset="1" stop-color="#49DBA4"/></linearGradient>
+    <clipPath id="market"><rect x="29" y="364" width="362" height="303" rx="12"/></clipPath>
+  </defs>
+  <rect width="420" height="900" fill="#091019"/>
+  <rect x="16" y="19" width="43" height="43" rx="13" fill="url(#accent)"/>
+  <text x="37.5" y="49" text-anchor="middle" fill="#091019" font-family="Inter" font-weight="900" font-size="28">P</text>
+  <text x="72" y="41" fill="#EDF4FC" font-family="Noto Sans Arabic" font-size="18" font-weight="bold">پترن‌فورج</text>
+  <text x="73" y="58" fill="#91A5B7" font-family="Inter" font-size="10">PATTERNFORGE</text>
+  <text x="277" y="46" fill="#57E8AD" font-family="Noto Sans Arabic" font-size="17">⚙</text>
+  <rect x="303" y="24" width="99" height="33" rx="17" fill="#1B2B39"/>
+  <circle cx="382" cy="40" r="4" fill="#57E8AD"/>
+  <text x="370" y="44" text-anchor="end" fill="#57E8AD" font-family="Noto Sans Arabic" font-size="12">آزمایشی</text>
+  <text x="398" y="105" text-anchor="end" fill="#F2F6FB" font-family="Noto Sans Arabic" font-size="24" font-weight="bold">دیدبان بازار</text>
+  <text x="398" y="128" text-anchor="end" fill="#94A8B8" font-family="Noto Sans Arabic" font-size="12">داده، نمودار و آزمایش در یک محیط</text>
+  <rect x="18" y="90" width="116" height="41" rx="14" fill="#1F3941" stroke="#356257"/>
+  <text x="76" y="116" text-anchor="middle" fill="#8DEFC3" font-family="Noto Sans Arabic" font-size="12">+ قانون جدید</text>
+  <rect x="16" y="148" width="388" height="643" rx="20" fill="#121D29" stroke="#2B3C50"/>
+  <text x="389" y="181" text-anchor="end" fill="#F3F7FC" font-family="Noto Sans Arabic" font-size="17" font-weight="bold">نمودار و اندیکاتورها</text>
+  <text x="29" y="211" fill="#8EA5B8" font-family="Inter" font-size="13">BTCUSDT</text>
+  <text x="29" y="248" fill="#F0F6FC" font-family="Inter" font-size="31" font-weight="bold">116.42</text>
+  <text x="391" y="225" text-anchor="end" fill="#57E8AD" font-family="Inter" font-size="17" font-weight="bold">+2.41%</text>
+  <text x="391" y="245" text-anchor="end" fill="#99A9BB" font-family="Inter" font-size="11">240 candles · 1h</text>
+  <path d="M28 265H391" stroke="#2B3A4C"/>
+  <rect x="28" y="279" width="104" height="31" rx="15" fill="#21473C"/>
+  <text x="80" y="299" text-anchor="middle" fill="#8FEBC7" font-family="Inter" font-size="12">SMA 12</text>
+  <rect x="140" y="279" width="104" height="31" rx="15" fill="#263748"/>
+  <text x="192" y="299" text-anchor="middle" fill="#E7B982" font-family="Inter" font-size="12">SMA 26</text>
+  <text x="391" y="299" text-anchor="end" fill="#92A7BB" font-family="Noto Sans Arabic" font-size="12">۹۰ کندل</text>
+  <g font-family="Noto Sans Arabic" font-size="11" text-anchor="middle">
+    <rect x="29" y="324" width="76" height="32" rx="11" fill="#23463F"/><text x="67" y="345" fill="#72F0BA">✥ جابجایی</text>
+    <rect x="112" y="324" width="79" height="32" rx="11" fill="#263748"/><text x="151" y="345" fill="#DBEAF7">⌖ انتخاب</text>
+    <rect x="198" y="324" width="79" height="32" rx="11" fill="#263748"/><text x="237" y="345" fill="#DBEAF7">━ افقی</text>
+    <rect x="284" y="324" width="86" height="32" rx="11" fill="#263748"/><text x="327" y="345" fill="#DBEAF7">╱ روند</text>
+    <text x="388" y="345" fill="#57E8AD" font-size="17">›</text>
+  </g>
+  <g clip-path="url(#market)">
+    <g transform="translate(0,46)">
+    <rect x="28" y="318" width="364" height="303" fill="#091019"/>
+    <g stroke="#253449" stroke-width="1"><path d="M29 362H391M29 419H391M29 476H391M29 533H391M29 590H391"/><path d="M100 318V621M180 318V621M260 318V621M340 318V621" opacity=".35"/></g>
+    <g stroke-width="2">
+      <g stroke="#F37585" fill="#F37585"><path d="M41 446V493M67 472V526M119 438V500M171 428V489M197 477V532M249 443V504M301 415V484M353 391V453"/><rect x="36" y="456" width="10" height="25"/><rect x="62" y="484" width="10" height="26"/><rect x="114" y="451" width="10" height="30"/><rect x="166" y="439" width="10" height="32"/><rect x="192" y="489" width="10" height="28"/><rect x="244" y="458" width="10" height="33"/><rect x="296" y="433" width="10" height="33"/><rect x="348" y="411" width="10" height="26"/></g>
+      <g stroke="#57E8AD" fill="#57E8AD"><path d="M93 450V508M145 419V479M223 452V515M275 416V477M327 393V455M379 372V436"/><rect x="88" y="465" width="10" height="25"/><rect x="140" y="430" width="10" height="30"/><rect x="218" y="465" width="10" height="30"/><rect x="270" y="430" width="10" height="28"/><rect x="322" y="406" width="10" height="29"/><rect x="374" y="388" width="10" height="31"/></g>
+    </g>
+    <path d="M29 477C80 478 108 467 139 454S185 471 214 471S256 446 287 434S352 412 391 402" fill="none" stroke="#8EBBFF" stroke-width="3"/>
+    <path d="M29 497C103 483 136 468 188 473S269 458 317 443S355 428 391 420" fill="none" stroke="#E8B980" stroke-width="2.3"/>
+    <path d="M29 418H391" stroke="#F5C27C" stroke-width="1" stroke-dasharray="5 5"/>
+    </g>
+    <rect x="230" y="509" width="114" height="61" rx="3" fill="#FFC579" fill-opacity=".10" stroke="#FFC579" stroke-opacity=".7"/>
+    <path d="M66 624L239 498" fill="none" stroke="#8EBBFF" stroke-width="2.5"/>
+    <circle cx="66" cy="624" r="6" fill="#8EBBFF" stroke="#091019" stroke-width="3"/>
+    <circle cx="239" cy="498" r="6" fill="#8EBBFF" stroke="#091019" stroke-width="3"/>
+    <path d="M29 555H391" stroke="#FFC579" stroke-dasharray="5 4" stroke-width="2"/>
+  </g>
+  <text x="28" y="693" fill="#92A6B8" font-family="Inter" font-size="11">High 124.77</text>
+  <text x="391" y="693" text-anchor="end" fill="#92A6B8" font-family="Inter" font-size="11">Low 95.33</text>
+  <text x="389" y="737" text-anchor="end" fill="#A6E3D0" font-family="Noto Sans Arabic" font-size="12">＋ / − · بازنشانی · بازگشت · حذف</text>
+  <path d="M31 750H389" stroke="#29384A"/>
+  <text x="389" y="776" text-anchor="end" fill="#89A3B5" font-family="Noto Sans Arabic" font-size="12">رسم + ویرایش مستقیم روی نمودار</text>
+  <rect x="0" y="815" width="420" height="85" fill="#121D29"/>
+  <path d="M0 815H420" stroke="#2B3A4A"/>
+  <rect x="344" y="826" width="68" height="40" rx="15" fill="#223542"/>
+  <g font-family="Noto Sans Arabic" font-size="11" text-anchor="middle">
+    <text x="42" y="850" fill="#96A9BB" font-size="20">ⓘ</text><text x="42" y="882" fill="#96A9BB">راهنما</text>
+    <text x="124" y="850" fill="#96A9BB" font-size="20">✦</text><text x="124" y="882" fill="#96A9BB">هوش</text>
+    <text x="206" y="850" fill="#96A9BB" font-size="20">▤</text><text x="206" y="882" fill="#96A9BB">نتایج</text>
+    <text x="288" y="850" fill="#96A9BB" font-size="20">◇</text><text x="288" y="882" fill="#96A9BB">قوانین</text>
+    <text x="378" y="850" fill="#57E8AD" font-size="20">◈</text><text x="378" y="882" fill="#E7F2F9">بازار</text>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+.gradle/
+.idea/
+build/
+**/build/
+local.properties
+*.iml
+*.jks
+*.keystore
+*.log
+*.hprof
+.env
+.DS_Store
+*.apk
+*.aab
+*.deb
+*.rpm
+*.msi
+*.exe
+
+# Local CircleCI scratch / outputs
+/pf-circle-*/
+/dist/
+__pycache__/

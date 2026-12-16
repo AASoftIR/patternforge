@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=PatternForge
+Name[fa]=پترن‌فورج
+Comment=Trading strategy research workstation
+Comment[fa]=آزمایشگاه پژوهش استراتژی‌های معاملاتی
+Exec=patternforge
+Icon=patternforge
+Terminal=false
+Categories=Office;Finance;
+StartupNotify=true

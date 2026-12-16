@@ -1,0 +1,107 @@
+PatternForge 0.11.2 — validation report
+Base: complete 0.11.1 JVM Fixed Source from the conversation.
+
+PASS: 42 Kotlin research/recovery checks compiled and executed from updated source.
+PASS: four ResearchWorkspaceState scenarios compiled and executed using extracted actual class bodies and minimal Compose state stubs (not full Compose).
+PASS: 8 offline CircleCI orchestration tests and 3 existing independent publishing tests.
+PASS: YAML parse, required context on four jobs, terminal collector, no artifact storage declarations; shell syntax; Python syntax; preservation of original source files.
+PASS: four GitHub Actions workflows byte-for-byte unchanged.
+NOT VERIFIED: official CircleCI config validator — attempted, CLI not installed (127); download host DNS failure (6).
+NOT VERIFIED: actual cloud execution, full Compose build, device UI, live uploads, AppImage creation. No push/publication; no CircleCI access token or execution connector available. Native Arch package configured; optional AppImage script retained, cloud tool not provisioned. Three delivery secrets only; optional CircleCI API token needed for API collector. No direct Serv00 or GitHub release actions executed.
+
+New behavior: freeze guards, no-op edits, dataset cursor/undo reset; ambiguous-exit filter, first/last event and direct sample navigation, indexed filtered navigation and past-only average reuse. No physical FPS claims. Source retains project codec; older versions cannot read the new filter index 4.
+
+--- Engine test output ---
+composeApp/src/commonMain/kotlin/ir/aasoft/patternforge/ResearchStorage.kt:59:25: warning: variable 'receipt' initializer is redundant
+            var receipt=now()
+                        ^
+composeApp/src/desktopTest/kotlin/ir/aasoft/patternforge/RecoveryChecks.kt:11:116: warning: the corresponding parameter in the supertype 'Continuation' is named 'result'. This may cause problems when calling this function with named arguments.
+    block.startCoroutine(object:Continuation<T>{override val context=EmptyCoroutineContext;override fun resumeWith(r:Result<T>){result=r}})
+                                                                                                                   ^
+composeApp/src/desktopTest/kotlin/ir/aasoft/patternforge/RecoveryChecks.kt:79:192: warning: name shadowed: a
+    fun bench(new:Boolean):Double {return measureNanoTime { var v=ChartViewport(120,data.size);repeat(20000){i->v=v.pan(7f,900f,data.size).zoomAt(if(i%2==0)1.02f else .98f,data.size,.4f);val a=v.start(data.size);val b=v.endExclusive;val extrema=if(new)visiblePriceExtrema(data,a,b) else data.subList(a,b).let{it.minOf{c->c.low} to it.maxOf{c->c.high}};checksum+=extrema.first+extrema.second}}/1e6}
+                                                                                                                                                                                               ^
+PASS immutable OHLCV history roundtrip and content ID
+PASS project snapshot includes drawings, rule, indicators/flags, viewport, filters and report refs
+PASS corruption fallback and refusal to overwrite two damaged generations
+PASS audit corruption fails closed instead of silently reusing holdout
+PASS interruption before-rename on primary commit
+PASS interruption after-rename on primary commit
+PASS independent OANDA historical cache namespace, no implicit provider substitution
+PASS offline interruption, resumed page, offline cache preserves original receipt time; selective cleanup preserves snapshot
+PASS duplicate and invalid candle rejection; missing hour not fabricated
+PASS candidate rejection explanations respect partition and match predicate
+PASS exact statistics and holdout report reproduced from stored history
+PASS translation preserves anchors at boundaries; viewport extrema identical
+20k viewport + extrema operations: old median=5.228136 ms; new median=2.722372 ms; checksum=1.12E8; NOT renderer FPS
+PASS actual child JVM halt before-rename (primary file)
+PASS actual child JVM halt after-rename (primary file)
+PASS event filters preserve partition and distinguish ambiguity
+PASS repeated metrics use the same past-only average
+PASS positive / negative
+PASS strict confirmation and candle direction
+PASS proposal, conflicting labels and mixed lengths
+PASS future mutation leaves detection unchanged
+PASS chronological split and sensitivity
+PASS no forward return crossing split
+PASS hourly gaps, quality and no fabricated fill
+PASS explicit costs and next open, no overlap
+PASS deterministic ID and CSV report
+PASS invalid data and rules
+PASS audit overlap and frozen rule
+PASS chart nearest and bounded viewport
+PASS ambiguous candle uses stop first
+PASS stop and target gaps use opening price
+PASS risk sizing includes costs and allocation cap
+PASS excursions bounded by split and gaps
+PASS ledger reproducibility and incomplete holding window
+PASS Persian numeric entry
+PASS typed filters AND OR and partition boundary
+PASS filters no future and version roundtrip
+PASS spread and delayed fills remain inside partition
+PASS CSV repair preserves valid rows and reports ambiguity
+PASS CSV complete flag, BOM, grid and cancel
+PASS sample draft edit, reverse drag, duplicate and holdout boundary
+PASS visible cursor mapping LTR, edges, pan and zoom
+PASS replay only supplies revealed prefix and never crosses partitions
+Fixture ID c5005b1725e372b8; rule ConsolidationRule(bars=5, maxWidthPct=1.100000000000001, breakoutBufferPct=0.990099009900991, horizon=5, requireBullish=true); train=72; holdout=48; missing=0
+100k scan median=8.593723 ms, max=12.753322 ms (9 runs)
+10k viewport pan/zoom + binary search median=3.577057 ms, max=8.652922 ms; checksum=3149685000
+100k filtered scan (body + volume ratio) median=43.978317 ms, max=57.007541 ms (9 runs)
+Clean CSV 4320 bars: strict baseline median=7.296228 ms; tolerant median=7.052919 ms (5 runs)
+10k pan/zoom + cursor 4320 bars: baseline median=2.253051 ms; new median=1.406489 ms; witness=427904650
+Clean CSV 100000 bars: strict baseline median=159.164824 ms; tolerant median=176.535471 ms (5 runs)
+10k pan/zoom + cursor 100000 bars: baseline median=0.187434 ms; new median=0.13225 ms; witness=9996861450
+Renderer FPS NOT measured; no Compose runtime in this runner.
+
+--- Workspace JVM state test output ---
+PASS locked samples and blocks cannot change and no-op does not add undo
+PASS sample changes and undo invalidate old calibration
+PASS restore assignment is separate and dataset install clears history
+PASS sample drafts cannot cross holdout or bypass busy guard
+
+--- Offline CircleCI tests ---
+...
+----------------------------------------------------------------------
+Ran 8 tests in 0.011s
+
+OK
+
+--- Publication tests ---
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.007s
+
+OK
+app.apk: Failed: draft creation/verification exit 1; HTTP 403
+Android-SHA256SUMS.txt: Failed: draft creation/verification exit 1; HTTP 403
+app.apk: Failed: exit 1; HTTP 507; request ID abc123456789
+Android-SHA256SUMS.txt: Failed: exit 1; HTTP 507; request ID abc123456789
+app.apk: Accepted ([draft](https://github.com/AASoftIR/patternforge/releases/tag/ci-123-2-android))
+Android-SHA256SUMS.txt: Accepted ([draft](https://github.com/AASoftIR/patternforge/releases/tag/ci-123-2-android))
+
+--- Official validator attempt ---
+bash: line 33: circleci: command not found
+CLI exit=127
+curl: (6) Could not resolve host: github.com
+CLI download access exit=6

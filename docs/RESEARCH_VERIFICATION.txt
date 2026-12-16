@@ -1,0 +1,18 @@
+PASS positive / negative
+PASS strict confirmation and candle direction
+PASS proposal, conflicting labels and mixed lengths
+PASS future mutation leaves detection unchanged
+PASS chronological split and sensitivity
+PASS no forward return crossing split
+PASS hourly gaps, quality and no fabricated fill
+PASS explicit costs and next open, no overlap
+PASS deterministic ID and CSV report
+PASS invalid data and rules
+PASS audit overlap and frozen rule
+PASS chart nearest and bounded viewport
+PASS fixture CSV roundtrip (shared app parser)
+Fixture ID c5005b1725e372b8; rule ConsolidationRule(bars=5, maxWidthPct=1.100000000000001, breakoutBufferPct=0.990099009900991, horizon=5, requireBullish=true); train=72; holdout=48; missing=0
+100k scan median=5.861617 ms, max=9.452006 ms (9 runs)
+10k viewport pan/zoom + binary search median=4.27601 ms, max=10.386062 ms; checksum=3149685000
+Renderer FPS NOT measured; no Compose runtime in this runner.
+Kotlin PSI syntax: 27 files, 0 syntax errors; NOT typecheck/Compose compilation

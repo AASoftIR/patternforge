@@ -1,0 +1,79 @@
+PatternForge 0.11.1 - JVM setter hotfix
+Base: PatternForge_v0.11.0_Visual_Research_Source.zip
+
+Original JVM compilation: failed (exit 1).
+/tmp/pf111check/ResearchWorkspace.kt:11:18: error: platform declaration clash: The following declarations have the same JVM signature (setExamples(Ljava/util/List;)V):
+    fun `<set-examples>`(`<set-?>`: List<PatternExample>): Unit defined in ir.aasoft.patternforge.ResearchWorkspaceState
+    fun setExamples(next: List<PatternExample>): Unit defined in ir.aasoft.patternforge.ResearchWorkspaceState
+    var examples by mutableStateOf<List<PatternExample>>(emptyList())
+                 ^
+/tmp/pf111check/ResearchWorkspace.kt:16:5: error: platform declaration clash: The following declarations have the same JVM signature (setExamples(Ljava/util/List;)V):
+    fun `<set-examples>`(`<set-?>`: List<PatternExample>): Unit defined in ir.aasoft.patternforge.ResearchWorkspaceState
+    fun setExamples(next: List<PatternExample>): Unit defined in ir.aasoft.patternforge.ResearchWorkspaceState
+    fun setExamples(next:List<PatternExample>) { exampleUndo=(exampleUndo+listOf(examples)).takeLast(20);examples=next;proposal=null;invalidate() }
+    ^
+
+Corrected JVM compilation: successful.
+  public final void setExamples(java.util.List<ir.aasoft.patternforge.PatternExample>);
+  public final void replaceExamplesWithUndo(java.util.List<ir.aasoft.patternforge.PatternExample>);
+  public final void undoExample();
+PASS sample changes and undo invalidate old calibration
+PASS restore assignment is separate and dataset install clears history
+PASS sample drafts cannot cross holdout or bypass busy guard
+
+Method: extracted verbatim ResearchWorkspaceState and ChartUiState class bodies from their real source files; compiled with local Kotlin 1.9.0/JDK 21, original unchanged engine JAR, and minimal mutableStateOf/getValue/setValue stubs. This isolates the JVM signature and state behavior; it does NOT compile the Compose UI or test Compose snapshot semantics.
+New commonTest wrapper is included for real desktopTest in CI.
+
+Existing unmodified 0.11 engine verifier rerun:
+PASS immutable OHLCV history roundtrip and content ID
+PASS project snapshot includes drawings, rule, indicators/flags, viewport, filters and report refs
+PASS corruption fallback and refusal to overwrite two damaged generations
+PASS audit corruption fails closed instead of silently reusing holdout
+PASS interruption before-rename on primary commit
+PASS interruption after-rename on primary commit
+PASS independent OANDA historical cache namespace, no implicit provider substitution
+PASS offline interruption, resumed page, offline cache preserves original receipt time; selective cleanup preserves snapshot
+PASS duplicate and invalid candle rejection; missing hour not fabricated
+PASS candidate rejection explanations respect partition and match predicate
+PASS exact statistics and holdout report reproduced from stored history
+PASS translation preserves anchors at boundaries; viewport extrema identical
+20k viewport + extrema operations: old median=5.512372 ms; new median=3.039686 ms; checksum=1.12E8; NOT renderer FPS
+PASS actual child JVM halt before-rename (primary file)
+PASS actual child JVM halt after-rename (primary file)
+PASS positive / negative
+PASS strict confirmation and candle direction
+PASS proposal, conflicting labels and mixed lengths
+PASS future mutation leaves detection unchanged
+PASS chronological split and sensitivity
+PASS no forward return crossing split
+PASS hourly gaps, quality and no fabricated fill
+PASS explicit costs and next open, no overlap
+PASS deterministic ID and CSV report
+PASS invalid data and rules
+PASS audit overlap and frozen rule
+PASS chart nearest and bounded viewport
+PASS ambiguous candle uses stop first
+PASS stop and target gaps use opening price
+PASS risk sizing includes costs and allocation cap
+PASS excursions bounded by split and gaps
+PASS ledger reproducibility and incomplete holding window
+PASS Persian numeric entry
+PASS typed filters AND OR and partition boundary
+PASS filters no future and version roundtrip
+PASS spread and delayed fills remain inside partition
+PASS CSV repair preserves valid rows and reports ambiguity
+PASS CSV complete flag, BOM, grid and cancel
+PASS sample draft edit, reverse drag, duplicate and holdout boundary
+PASS visible cursor mapping LTR, edges, pan and zoom
+PASS replay only supplies revealed prefix and never crosses partitions
+Fixture ID c5005b1725e372b8; rule ConsolidationRule(bars=5, maxWidthPct=1.100000000000001, breakoutBufferPct=0.990099009900991, horizon=5, requireBullish=true); train=72; holdout=48; missing=0
+100k scan median=4.508407 ms, max=12.920195 ms (9 runs)
+10k viewport pan/zoom + binary search median=3.911913 ms, max=8.914151 ms; checksum=3149685000
+100k filtered scan (body + volume ratio) median=37.422889 ms, max=121.077742 ms (9 runs)
+Clean CSV 4320 bars: strict baseline median=5.965251 ms; tolerant median=7.355825 ms (5 runs)
+10k pan/zoom + cursor 4320 bars: baseline median=1.774951 ms; new median=1.246619 ms; witness=427904650
+Clean CSV 100000 bars: strict baseline median=128.244216 ms; tolerant median=150.838918 ms (5 runs)
+10k pan/zoom + cursor 100000 bars: baseline median=0.214872 ms; new median=0.191055 ms; witness=9996861450
+Renderer FPS NOT measured; no Compose runtime in this runner.
+
+Publication tests: 3 passed (mock only). Workflows identical to original. No GitHub or Serv00 access/publication. Gradle/Android SDK/Docker unavailable; no new full app binaries.

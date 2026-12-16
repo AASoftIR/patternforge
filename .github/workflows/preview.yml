@@ -1,0 +1,11 @@
+name: Build testing release (Android, Arch, Windows)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preview:
+    uses: ./.github/workflows/serv00.yml
+    with:
+      platform: all
+    secrets: inherit
